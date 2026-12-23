@@ -11,7 +11,7 @@ export const games = [
   kuryeRush,
   {
     id: 'televole-wars', name: 'Rating Wars', type: 'Kadro Kurma',
-    description: 'Slotu çevir, en iyi beşlini kur ve puanlarını topla.', color: '#ffbc67',
+    description: 'Slotu çevir, beşlini kur ve prime time reytingini zirveye taşı.', color: '#ffbc67',
     ink: '#20232c', icon: Star, image: '/images/game-covers/televole-wars.svg', ready: true, badge: 'OYNA',
     route: '/games/televole-wars/',
   },

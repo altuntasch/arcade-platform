@@ -4,28 +4,23 @@
   <g font-family="Arial,sans-serif" text-anchor="middle" font-weight="900">
     <g transform="translate(208 338) rotate(-16)">
       <rect x="-102" y="-156" width="204" height="312" rx="24" fill="#212c43" stroke="#ffe4b4" stroke-width="5"/>
-      <text font-size="98" y="24" fill="white">83</text>
-      <path fill="#ffbc67" d="M0 55l10 21 22 3-16 16 4 23-20-11-20 11 4-23-16-16 22-3Z"/>
+      <path transform="translate(0 -160) scale(2)" fill="#ffbc67" d="M0 55l10 21 22 3-16 16 4 23-20-11-20 11 4-23-16-16 22-3Z"/>
     </g>
     <g transform="translate(404 305) rotate(-8)">
       <rect x="-102" y="-156" width="204" height="312" rx="24" fill="#212c43" stroke="#ffe4b4" stroke-width="5"/>
-      <text font-size="98" y="24" fill="white">91</text>
-      <path fill="#ffbc67" d="M0 55l10 21 22 3-16 16 4 23-20-11-20 11 4-23-16-16 22-3Z"/>
+      <path transform="translate(0 -160) scale(2)" fill="#ffbc67" d="M0 55l10 21 22 3-16 16 4 23-20-11-20 11 4-23-16-16 22-3Z"/>
     </g>
     <g transform="translate(600 272) rotate(0)">
       <rect x="-102" y="-156" width="204" height="312" rx="24" fill="#ffbc67" stroke="#ffe4b4" stroke-width="5"/>
-      <text font-size="98" y="24" fill="#171b28">96</text>
-      <path fill="#171b28" d="M0 55l10 21 22 3-16 16 4 23-20-11-20 11 4-23-16-16 22-3Z"/>
+      <path transform="translate(0 -160) scale(2)" fill="#171b28" d="M0 55l10 21 22 3-16 16 4 23-20-11-20 11 4-23-16-16 22-3Z"/>
     </g>
     <g transform="translate(796 305) rotate(8)">
       <rect x="-102" y="-156" width="204" height="312" rx="24" fill="#212c43" stroke="#ffe4b4" stroke-width="5"/>
-      <text font-size="98" y="24" fill="white">88</text>
-      <path fill="#ffbc67" d="M0 55l10 21 22 3-16 16 4 23-20-11-20 11 4-23-16-16 22-3Z"/>
+      <path transform="translate(0 -160) scale(2)" fill="#ffbc67" d="M0 55l10 21 22 3-16 16 4 23-20-11-20 11 4-23-16-16 22-3Z"/>
     </g>
     <g transform="translate(992 338) rotate(16)">
       <rect x="-102" y="-156" width="204" height="312" rx="24" fill="#212c43" stroke="#ffe4b4" stroke-width="5"/>
-      <text font-size="98" y="24" fill="white">92</text>
-      <path fill="#ffbc67" d="M0 55l10 21 22 3-16 16 4 23-20-11-20 11 4-23-16-16 22-3Z"/>
+      <path transform="translate(0 -160) scale(2)" fill="#ffbc67" d="M0 55l10 21 22 3-16 16 4 23-20-11-20 11 4-23-16-16 22-3Z"/>
     </g>
     <text x="600" y="654" fill="white" font-style="italic" font-size="125" letter-spacing="-5">RATING<tspan fill="#ffbc67">/WARS</tspan></text>
   </g>
