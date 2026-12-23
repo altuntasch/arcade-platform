@@ -1,0 +1,36 @@
+services:
+  - type: web
+    runtime: static
+    name: arcade-platform
+    buildCommand: pnpm install --frozen-lockfile && pnpm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: checksPass
+    routes:
+      - type: redirect
+        source: /src/games/kurye-rush/index.html
+        destination: /games/kurye-rush/
+      - type: redirect
+        source: /src/games/depo-tetris/index.html
+        destination: /games/depo-tetris/
+      - type: redirect
+        source: /src/games/televole-wars/index.html
+        destination: /games/televole-wars/
+      - type: redirect
+        source: /src/games/nebula-escape/index.html
+        destination: /games/nebula-escape/
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
