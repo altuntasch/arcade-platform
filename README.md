@@ -9,12 +9,12 @@ Ortak profil, XP, günlük/haftalık görevler ve skor tabloları tek portalda t
 
 | Oyun | Tür |
 | --- | --- |
-| Nebula Escape | Uzayda hayatta kalma |
+| Dino Defence | Kule savunma ([kendi reposunda](https://github.com/altuntasch/dino-defence), buradan bağlantı verilir) |
 | Kurye Rush | 3 dakikalık teslimat roguelite'ı |
+| Televole Wars | Kart savaşı (yalnızca derlenmiş hali) |
 | Depo Blok | Raf dizme bulmacası |
 | Neon Slots | Roguelite slot (oyun içi kredi, gerçek para yok) |
-| Dino Defence | Kule savunma ([kendi reposunda](https://github.com/altuntasch/dino-defence), buradan bağlantı verilir) |
-| Televole Wars | Kart savaşı (yalnızca derlenmiş hali) |
+| Nebula Escape | Uzayda hayatta kalma |
 
 ## Lokalde çalıştırma
 
