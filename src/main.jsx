@@ -38,7 +38,7 @@ import {
 
 const nf = new Intl.NumberFormat("tr-TR");
 const labels = Object.fromEntries(games.map((game) => [game.id, game.name]));
-const gameEmoji = { "kurye-rush": "🛵", "depo-blok": "📦", "nebula-escape": "🚀" };
+const gameEmoji = { "kurye-rush": "🛵", "depo-blok": "📦", "nebula-escape": "🚀", "neon-slots": "🎰" };
 let syncing = false;
 async function syncPendingRuns() {
   if (syncing || !backendAvailable) return;

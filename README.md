@@ -12,9 +12,8 @@ Ortak profil, XP, günlük/haftalık görevler ve skor tabloları tek portalda t
 | Nebula Escape | Uzayda hayatta kalma |
 | Kurye Rush | 3 dakikalık teslimat roguelite'ı |
 | Depo Blok | Raf dizme bulmacası |
+| Neon Slots | Roguelite slot (oyun içi kredi, gerçek para yok) |
 | Televole Wars | Kart savaşı (yalnızca derlenmiş hali) |
-
-Rota Ustası ve Sepet Savaşı şimdilik yalnızca "yakında" kartı.
 
 ## Lokalde çalıştırma
 

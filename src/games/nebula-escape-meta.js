@@ -10,6 +10,6 @@ export const nebulaEscape = {
   icon: Rocket,
   image: '/images/game-covers/nebula-escape.svg',
   ready: true,
-  badge: 'YENİ · ŞİMDİ OYNA',
+  badge: 'ŞİMDİ OYNA',
   route: '/games/nebula-escape/',
 };

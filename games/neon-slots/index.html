@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Neon Slots · Arcade Platform</title>
+    <link rel="stylesheet" href="/src/games/neon-slots/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand"><span>A</span><div><b>NEON SLOTS</b><small>Hedefi geç, gücünü kur</small></div></div>
+        <div class="header-actions"><a href="/">← ARCADE</a><button id="sound">SES: AÇIK</button></div>
+      </header>
+      <main>
+        <section class="machine">
+          <div class="hud">
+            <div><small>RAUNT</small><b id="round">1</b></div>
+            <div><small>SPİN HAKKI</small><b id="spins">5</b></div>
+            <div><small>KREDİ</small><b id="credits">50</b></div>
+            <div><small>TOPLAM SKOR</small><b id="total">0</b></div>
+          </div>
+          <div class="goal">
+            <div><span>Raunt hedefi</span><b><span id="score">0</span> / <span id="goal">120</span></b></div>
+            <div class="bar"><i id="progress"></i></div>
+          </div>
+          <div class="reel-row">
+            <div id="reels" class="reels"></div>
+            <button id="lever" class="lever" aria-label="Kolu çek"><i></i></button>
+          </div>
+          <p id="log" class="log" aria-live="polite"></p>
+          <div class="actions">
+            <button id="spin" class="primary">ÇEVİR <small>5 kredi</small></button>
+            <button id="next" class="next" disabled>SONRAKİ RAUNT →</button>
+          </div>
+          <div id="end" class="overlay hidden">
+            <span class="eyebrow">KOŞU BİTTİ</span>
+            <h2 id="final-score">0 PUAN</h2>
+            <div id="summary" class="summary"></div>
+            <button id="restart" class="primary">YENİDEN BAŞLA ↻</button>
+          </div>
+        </section>
+        <aside>
+          <section class="panel">
+            <small>MAĞAZA</small><h3>Gücünü kur</h3>
+            <div id="shop" class="shop"></div>
+            <p class="build" id="build"></p>
+          </section>
+          <section class="panel">
+            <small>NASIL OYNANIR?</small>
+            <ul>
+              <li>Spin hakkın bitmeden raunt hedefini geç.</li>
+              <li>Aynı sembolden 3 veya daha fazlası zincir bonusu verir.</li>
+              <li>Kredinle güç al; ama her spin de kredi harcar.</li>
+            </ul>
+            <button id="finish" class="finish">Koşuyu bitir</button>
+            <p class="note">Krediler yalnızca oyun içindir, gerçek para yoktur.</p>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/games/neon-slots/src/app.js"></script>
+  </body>
+</html>

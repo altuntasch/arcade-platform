@@ -24,6 +24,7 @@ export default defineConfig({
         arcade: resolve(import.meta.dirname, 'index.html'),
         'kurye-rush': resolve(import.meta.dirname, 'games/kurye-rush/index.html'),
         'depo-blok': resolve(import.meta.dirname, 'games/depo-blok/index.html'),
+        'neon-slots': resolve(import.meta.dirname, 'games/neon-slots/index.html'),
         'nebula-escape': resolve(import.meta.dirname, 'games/nebula-escape/index.html'),
       },
     },
