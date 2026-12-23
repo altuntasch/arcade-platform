@@ -10,13 +10,13 @@
 .perk:focus-visible {
   transform: translateY(-7px) scale(1.025);
   outline: none;
-  box-shadow: 0 12px 35px #1f051b80;
+  box-shadow: 0 12px 35px #0e101680;
 }
 
 .perk-glow {
   position: absolute;
   inset: -80%;
-  background: linear-gradient(110deg, transparent 42%, #ffeeb744 50%, transparent 58%);
+  background: linear-gradient(110deg, transparent 42%, #edfbc544 50%, transparent 58%);
   transform: translateX(-45%);
   animation: perk-shine 2.4s calc(var(--delay) + .4s) infinite;
 }
@@ -24,7 +24,7 @@
 .perk .emoji {
   position: relative;
   display: inline-block;
-  filter: drop-shadow(0 5px 0 #250b21);
+  filter: drop-shadow(0 5px 0 #14161c);
   animation: emoji-float 1.8s ease-in-out infinite;
 }
 
@@ -38,7 +38,7 @@
   z-index: 2;
   pointer-events: none;
   border-color: var(--yellow);
-  background: #ffcb1f26;
+  background: #c0f23626;
   animation: perk-chosen .26s ease-out both;
 }
 
@@ -63,8 +63,8 @@
 }
 
 @keyframes perk-chosen {
-  50% { transform: scale(1.12); box-shadow: 0 0 45px #ffcb1f88; }
-  100% { transform: scale(1.04); box-shadow: 0 0 70px #ffcb1f55; }
+  50% { transform: scale(1.12); box-shadow: 0 0 45px #c0f23688; }
+  100% { transform: scale(1.04); box-shadow: 0 0 70px #c0f23655; }
 }
 
 @media (prefers-reduced-motion: reduce) {

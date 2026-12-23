@@ -6,7 +6,7 @@ export const neonSlots = {
   type: 'Roguelite slot',
   description: 'Makaraları çevir, zincir kur, her rauntta büyüyen hedefi geç.',
   color: '#00e7d0',
-  ink: '#200b1c',
+  ink: '#121419',
   icon: Dices,
   image: '/images/game-covers/neon-slots.svg',
   ready: true,

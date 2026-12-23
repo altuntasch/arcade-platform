@@ -6,7 +6,7 @@ export const nebulaEscape = {
   type: 'Arena',
   description: 'Nebuladan kaç, uzay sürülerini dağıt, hiper atlayışı aç.',
   color: '#ff4f9a',
-  ink: '#3a1230',
+  ink: '#20232c',
   icon: Rocket,
   image: '/images/game-covers/nebula-escape.svg',
   ready: true,
