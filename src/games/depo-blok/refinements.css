@@ -41,7 +41,7 @@ main { grid-template-columns: minmax(0, 860px) 310px; justify-content: center; a
   body.game-running .touch-actions button { min-width: 78px; padding: 11px 8px; font-size: 11px; }
 }
 
-/* Keep Depo Tetris visually aligned with the Rush game shell. */
+/* Keep Depo Blok visually aligned with the Rush game shell. */
 body { background: var(--cream); }
 .warehouse { max-width: 1420px; padding: 20px 28px; }
 header { height: 72px; justify-content: space-between; gap: 0; }

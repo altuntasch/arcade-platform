@@ -38,7 +38,7 @@ import {
 
 const nf = new Intl.NumberFormat("tr-TR");
 const labels = Object.fromEntries(games.map((game) => [game.id, game.name]));
-const gameEmoji = { "kurye-rush": "🛵", "depo-tetris": "📦", "nebula-escape": "🚀" };
+const gameEmoji = { "kurye-rush": "🛵", "depo-blok": "📦", "nebula-escape": "🚀" };
 let syncing = false;
 async function syncPendingRuns() {
   if (syncing || !backendAvailable) return;
@@ -643,7 +643,7 @@ function App() {
               {[
                 ["season", "Arcade XP"],
                 ["kurye-rush", "Rush"],
-                ["depo-tetris", "Depo"],
+                ["depo-blok", "Depo"],
                 ["nebula-escape", "Nebula"],
               ].map(([id, label]) => (
                 <button

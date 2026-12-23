@@ -11,7 +11,7 @@ Ortak profil, XP, günlük/haftalık görevler ve skor tabloları tek portalda t
 | --- | --- |
 | Nebula Escape | Uzayda hayatta kalma |
 | Kurye Rush | 3 dakikalık teslimat roguelite'ı |
-| Depo Tetris | Raf dizme bulmacası |
+| Depo Blok | Raf dizme bulmacası |
 | Televole Wars | Kart savaşı (yalnızca derlenmiş hali) |
 
 Rota Ustası ve Sepet Savaşı şimdilik yalnızca "yakında" kartı.

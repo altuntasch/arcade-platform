@@ -6,6 +6,6 @@ test('rejects duplicate-friendly short ids',()=>assert.equal(validateRun({...rus
 test('rejects future results',()=>assert.equal(validateRun({...rush,completedAt:new Date(now+3600_000).toISOString()},now).ok,false));
 test('rejects impossible metrics',()=>assert.equal(validateRun({...rush,metrics:{...rush.metrics,deliveries:999}},now).ok,false));
 test('rejects incomplete full-duration claims',()=>assert.equal(validateRun({...rush,durationSeconds:30},now).ok,false));
-test('accepts plausible depo overflow',()=>assert.equal(validateRun({clientRunId:'depo-12345678',gameId:'depo-tetris',score:900,durationSeconds:75,completedAt:new Date(now).toISOString(),metrics:{rowsCleared:2,productsCollected:24,bestCombo:2,reason:'overflow'}},now).ok,true));
+test('accepts plausible depo overflow',()=>assert.equal(validateRun({clientRunId:'depo-12345678',gameId:'depo-blok',score:900,durationSeconds:75,completedAt:new Date(now).toISOString(),metrics:{rowsCleared:2,productsCollected:24,bestCombo:2,reason:'overflow'}},now).ok,true));
 test('accepts a plausible nebula escape',()=>assert.equal(validateRun({clientRunId:'nebula-12345678',gameId:'nebula-escape',score:8200,durationSeconds:90,completedAt:new Date(now).toISOString(),metrics:{threats:52,bestCombo:14,jumps:2,reason:'time'}},now).ok,true));
 test('rejects a nebula combo above its threat count',()=>assert.equal(validateRun({clientRunId:'nebula-12345678',gameId:'nebula-escape',score:8200,durationSeconds:90,completedAt:new Date(now).toISOString(),metrics:{threats:12,bestCombo:14,jumps:2,reason:'time'}},now).ok,false));

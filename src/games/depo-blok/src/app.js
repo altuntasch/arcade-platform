@@ -1,4 +1,4 @@
-import { DepoTetris } from "./game.js";
+import { DepoBlok } from "./game.js";
 import { GameAudio } from "./audio.js";
 import { arcadeStore } from "../../../shared/platform/store.js";
 import { getPlayerIdentity } from "../../../shared/platform/player.js";
@@ -37,12 +37,12 @@ function paintLeaderboard(rows, status) {
     .slice(0, 7)
     .map(
       (row, index) =>
-        `<li class="${row.is_current ? "is-current" : ""}"><span class="rank">${row.rank ?? index + 1}</span><div class="player-cell"><span class="avatar">${["🏆", "📦", "⚡", "🧱", "✨"][index % 5]}</span><div><b>${escapeHtml(row.nickname)}</b><small>Depo Tetris</small></div></div><strong>${Number(row.score || 0).toLocaleString("tr-TR")}</strong></li>`,
+        `<li class="${row.is_current ? "is-current" : ""}"><span class="rank">${row.rank ?? index + 1}</span><div class="player-cell"><span class="avatar">${["🏆", "📦", "⚡", "🧱", "✨"][index % 5]}</span><div><b>${escapeHtml(row.nickname)}</b><small>Depo Blok</small></div></div><strong>${Number(row.score || 0).toLocaleString("tr-TR")}</strong></li>`,
     )
     .join("");
 }
 async function renderLeaderboard() {
-  const best = Number(localStorage.getItem("depo-tetris-best") || 0);
+  const best = Number(localStorage.getItem("depo-blok-best") || 0);
   const fallback = [
     ...localLeaders,
     ...(best ? [{ nickname: player.name, score: best, is_current: true }] : []),
@@ -53,7 +53,7 @@ async function renderLeaderboard() {
   if (!backendAvailable) return;
   try {
     const leaders = await getLeaderboard(
-      "depo-tetris",
+      "depo-blok",
       player.account ? player.name : "",
     );
     if (leaders.length) paintLeaderboard(leaders, "CANLI");
@@ -75,7 +75,7 @@ renderLeaderboard();
 syncPendingScores();
 setInterval(renderLeaderboard, 15000);
 const audio = new GameAudio();
-const game = new DepoTetris(canvas, {
+const game = new DepoBlok(canvas, {
   hud: (s) => {
     $("time").textContent = s.time;
     $("score").textContent = s.score.toLocaleString("tr-TR");
@@ -98,7 +98,7 @@ const game = new DepoTetris(canvas, {
     document.body.classList.remove("game-running");
     arcadeStore?.recordRun({
       clientRunId: `depo-${Date.now()}-${result.score}`,
-      gameId: "depo-tetris",
+      gameId: "depo-blok",
       score: result.score,
       durationSeconds: result.durationSeconds,
       completedAt: new Date().toISOString(),
@@ -112,13 +112,13 @@ const game = new DepoTetris(canvas, {
     syncPendingScores();
     const best = Math.max(
       result.score,
-      Number(localStorage.getItem("depo-tetris-best") || 0),
+      Number(localStorage.getItem("depo-blok-best") || 0),
     );
-    localStorage.setItem("depo-tetris-best", best);
+    localStorage.setItem("depo-blok-best", best);
     renderLeaderboard();
     localStorage.setItem(
       "arcade-platform-last-result",
-      JSON.stringify({ game: "depo-tetris", ...result }),
+      JSON.stringify({ game: "depo-blok", ...result }),
     );
     $("end-label").textContent =
       result.reason === "overflow"

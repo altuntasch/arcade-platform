@@ -1,6 +1,6 @@
 -- Publish Nebula Escape as a first-class Arcade game.
 alter table public.runs drop constraint if exists runs_game_id_check;
-alter table public.runs add constraint runs_game_id_check check(game_id in('kurye-rush','depo-tetris','nebula-escape'));
+alter table public.runs add constraint runs_game_id_check check(game_id in('kurye-rush','depo-blok','nebula-escape'));
 
 create or replace function public.submit_arcade_run(
   p_user_id uuid,
@@ -30,7 +30,7 @@ begin
   perform pg_advisory_xact_lock(hashtextextended(p_user_id::text,0));
   v_xp := least(400, case
     when p_game_id='kurye-rush' then 50+coalesce((p_metrics->>'deliveries')::integer,0)*5+floor(p_score/100.0)::integer
-    when p_game_id='depo-tetris' then 50+coalesce((p_metrics->>'rowsCleared')::integer,0)*15+floor(p_score/100.0)::integer
+    when p_game_id='depo-blok' then 50+coalesce((p_metrics->>'rowsCleared')::integer,0)*15+floor(p_score/100.0)::integer
     when p_game_id='nebula-escape' then 50+coalesce((p_metrics->>'threats')::integer,0)*3+floor(p_score/100.0)::integer
     else 50+floor(p_score/100.0)::integer end);
 
@@ -47,7 +47,7 @@ begin
     ('daily_play','runs',1,100,'daily'),('daily_rush','deliveries',10,150,'daily'),('daily_depo','rowsCleared',3,150,'daily'),
     ('weekly_runs','runs',7,400,'weekly'),('weekly_rush','deliveries',50,500,'weekly'),('weekly_depo','rowsCleared',20,500,'weekly')
   ) as t(id,metric,target,reward,kind) loop
-    v_increment := case when v_task.metric='runs' then 1 when v_task.metric='deliveries' and p_game_id='kurye-rush' then coalesce((p_metrics->>'deliveries')::integer,0) when v_task.metric='rowsCleared' and p_game_id='depo-tetris' then coalesce((p_metrics->>'rowsCleared')::integer,0) else 0 end;
+    v_increment := case when v_task.metric='runs' then 1 when v_task.metric='deliveries' and p_game_id='kurye-rush' then coalesce((p_metrics->>'deliveries')::integer,0) when v_task.metric='rowsCleared' and p_game_id='depo-blok' then coalesce((p_metrics->>'rowsCleared')::integer,0) else 0 end;
     if v_increment=0 then continue; end if;
     v_period := case when v_task.kind='daily' then to_char(p_completed_at at time zone 'Europe/Istanbul','YYYY-MM-DD') else to_char(date_trunc('week',p_completed_at at time zone 'Europe/Istanbul'),'YYYY-MM-DD') end;
     select value,rewarded into v_previous,v_rewarded from public.task_progress where user_id=p_user_id and period_key=v_period and task_id=v_task.id for update;

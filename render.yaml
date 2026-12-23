@@ -10,8 +10,8 @@ services:
         source: /src/games/kurye-rush/index.html
         destination: /games/kurye-rush/
       - type: redirect
-        source: /src/games/depo-tetris/index.html
-        destination: /games/depo-tetris/
+        source: /src/games/depo-blok/index.html
+        destination: /games/depo-blok/
       - type: redirect
         source: /src/games/televole-wars/index.html
         destination: /games/televole-wars/

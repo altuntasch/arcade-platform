@@ -1,12 +1,12 @@
 import { Map, ShoppingBasket, Swords } from 'lucide-react';
 import { kuryeRush } from './kurye-rush-meta';
-import { depoTetris } from './depo-tetris-meta';
+import { depoBlok } from './depo-blok-meta';
 import { nebulaEscape } from './nebula-escape-meta';
 
 export const games = [
   nebulaEscape,
   kuryeRush,
-  depoTetris,
+  depoBlok,
   {
     id: 'rota-ustasi', name: 'Rota Ustası', type: 'Strateji',
     description: 'En hızlı rotayı çiz, şehri çöz.', color: '#ff8c69',

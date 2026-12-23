@@ -1,6 +1,6 @@
 const limits={
   'kurye-rush':{score:25000,duration:180,metrics:{deliveries:80,perks:12}},
-  'depo-tetris':{score:50000,duration:180,metrics:{rowsCleared:80,productsCollected:1000,bestCombo:80}},
+  'depo-blok':{score:50000,duration:180,metrics:{rowsCleared:80,productsCollected:1000,bestCombo:80}},
   'nebula-escape':{score:100000,duration:90,metrics:{threats:500,bestCombo:500,jumps:20}},
 };
 const integer=(value,min,max)=>Number.isInteger(value)&&value>=min&&value<=max;
@@ -19,7 +19,7 @@ export function validateRun(input,now=Date.now()){
   if(gameId==='kurye-rush'){
     if(!['complete','energy'].includes(metrics.reason)||metrics.reason==='complete'&&durationSeconds<178)return{ok:false,error:'Tur süresi sonuçla uyuşmuyor'};
     if(score<metrics.deliveries*100)return{ok:false,error:'Skor teslimatlarla uyuşmuyor'};
-  }else if(gameId==='depo-tetris'){
+  }else if(gameId==='depo-blok'){
     if(!['time','overflow'].includes(metrics.reason)||metrics.reason==='time'&&durationSeconds<178)return{ok:false,error:'Tur süresi sonuçla uyuşmuyor'};
     if(metrics.productsCollected<metrics.rowsCleared*10)return{ok:false,error:'Raf ve ürün sayısı uyuşmuyor'};
   }else{

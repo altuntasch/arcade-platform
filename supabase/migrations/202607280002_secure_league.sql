@@ -42,7 +42,7 @@ begin
     ('daily_play','runs',1,100,'daily'),('daily_rush','deliveries',10,150,'daily'),('daily_depo','rowsCleared',3,150,'daily'),
     ('weekly_runs','runs',7,400,'weekly'),('weekly_rush','deliveries',50,500,'weekly'),('weekly_depo','rowsCleared',20,500,'weekly')
   ) as t(id,metric,target,reward,kind) loop
-    v_increment := case when v_task.metric='runs' then 1 when v_task.metric='deliveries' and p_game_id='kurye-rush' then coalesce((p_metrics->>'deliveries')::integer,0) when v_task.metric='rowsCleared' and p_game_id='depo-tetris' then coalesce((p_metrics->>'rowsCleared')::integer,0) else 0 end;
+    v_increment := case when v_task.metric='runs' then 1 when v_task.metric='deliveries' and p_game_id='kurye-rush' then coalesce((p_metrics->>'deliveries')::integer,0) when v_task.metric='rowsCleared' and p_game_id='depo-blok' then coalesce((p_metrics->>'rowsCleared')::integer,0) else 0 end;
     if v_increment=0 then continue; end if;
     v_period := case when v_task.kind='daily' then to_char(p_completed_at at time zone 'Europe/Istanbul','YYYY-MM-DD') else to_char(date_trunc('week',p_completed_at at time zone 'Europe/Istanbul'),'YYYY-MM-DD') end;
     select value,rewarded into v_previous,v_rewarded from public.task_progress where user_id=p_user_id and period_key=v_period and task_id=v_task.id for update;
@@ -74,5 +74,5 @@ select row_number() over(order by max(r.score) desc,p.nickname asc)::integer ran
 from public.profiles p join public.runs r on r.user_id=p.id and r.game_id='kurye-rush' group by p.id,p.nickname;
 create view public.depo_leaderboard with(security_invoker=false) as
 select row_number() over(order by max(r.score) desc,p.nickname asc)::integer rank,p.nickname,max(r.score)::bigint score
-from public.profiles p join public.runs r on r.user_id=p.id and r.game_id='depo-tetris' group by p.id,p.nickname;
+from public.profiles p join public.runs r on r.user_id=p.id and r.game_id='depo-blok' group by p.id,p.nickname;
 grant select on public.season_leaderboard,public.rush_leaderboard,public.depo_leaderboard to anon,authenticated;

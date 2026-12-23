@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { createGrid, collides, rotateWithKick, clearRows, fullRows, connectedGroup, emergencyClear, applyBonus, advanceHorizontalRepeat, calculateClearScore, dropInterval, rowMatchType, touchingCells, occupiedHeight, HORIZONTAL_ARR, HORIZONTAL_DAS, LOCK_DELAY, MAX_LOCK_RESETS, SOFT_DROP_LOCK_DELAY, ROWS, COLS, SHAPES } from '../src/core.js';
-import { DepoTetris } from '../src/game.js';
-const inputGame=(animation=null)=>{const game=Object.create(DepoTetris.prototype);Object.assign(game,{running:true,orientationPaused:false,active:{x:4,y:2,shape:[[1]],category:'snack',product:'chips'},animation,bonusAnimation:null,grid:createGrid(),cb:{},score:0,dropClock:0,groundClock:0,lockResets:0});game.resetInput();return game;};
+import { DepoBlok } from '../src/game.js';
+const inputGame=(animation=null)=>{const game=Object.create(DepoBlok.prototype);Object.assign(game,{running:true,orientationPaused:false,active:{x:4,y:2,shape:[[1]],category:'snack',product:'chips'},animation,bonusAnimation:null,grid:createGrid(),cb:{},score:0,dropClock:0,groundClock:0,lockResets:0});game.resetInput();return game;};
 test('pieces collide with walls and occupied cells',()=>{const g=createGrid();const p={x:0,y:0,shape:SHAPES.O};assert.equal(collides(g,p,-1,0),true);g[2][0]={category:'water'};assert.equal(collides(g,p,0,1),true)});
 test('rotation remains inside shelf using wall kick',()=>{const g=createGrid();const p={x:8,y:2,shape:SHAPES.I};const r=rotateWithKick(g,p);assert.equal(collides(g,r),false)});
 test('full rows clear and fall',()=>{const g=createGrid();g[ROWS-1]=Array(COLS).fill({category:'snack'});g[ROWS-2][0]={category:'water'};assert.deepEqual(fullRows(g),[ROWS-1]);const n=clearRows(g,[ROWS-1]);assert.equal(n[ROWS-1][0].category,'water')});
