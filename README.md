@@ -13,6 +13,7 @@ Ortak profil, XP, günlük/haftalık görevler ve skor tabloları tek portalda t
 | Kurye Rush | 3 dakikalık teslimat roguelite'ı |
 | Depo Blok | Raf dizme bulmacası |
 | Neon Slots | Roguelite slot (oyun içi kredi, gerçek para yok) |
+| Dino Defence | Kule savunma ([kendi reposunda](https://github.com/altuntasch/dino-defence), buradan bağlantı verilir) |
 | Televole Wars | Kart savaşı (yalnızca derlenmiş hali) |
 
 ## Lokalde çalıştırma

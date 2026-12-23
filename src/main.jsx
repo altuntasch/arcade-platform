@@ -103,7 +103,10 @@ function GameCard({ game, stats, onPlay }) {
         <span>{game.type}</span>
         <h3>{game.name}</h3>
         <p>{game.description}</p>
-        {game.ready && (
+        {game.external && (
+          <p className="game-external">Kendi sayfasında, yeni sekmede açılır.</p>
+        )}
+        {game.ready && !game.external && (
           <div className="game-stats">
             <span>
               <b>{nf.format(stats?.bestScore || 0)}</b>Rekor
@@ -442,7 +445,8 @@ function App() {
       });
   }, [leaderTab, state.totalRuns, account]);
   const play = (game) => {
-    if (game.ready && game.route) location.assign(game.route);
+    if (game.external) window.open(game.route, "_blank", "noopener");
+    else if (game.ready && game.route) location.assign(game.route);
     else {
       setNotice(`${game.name} çok yakında.`);
       setTimeout(() => setNotice(""), 2500);
