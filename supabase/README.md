@@ -54,3 +54,14 @@ Admin şifre sıfırlama function'ı hedef kullanıcıya en az 8 karakterli geç
 - Giriş yapan kullanıcı yalnız kendi satırlarını okuyabilmelidir.
 - Tarayıcı bundle'ında service-role key bulunmamalıdır.
 - Aynı `client_run_id` tekrar gönderildiğinde RPC `duplicate: true` dönmeli ve XP değişmemelidir.
+
+## 7. Siteyi lige bağlama (Vercel)
+
+Vercel'de proje ayarlarındaki Environment Variables bölümüne iki değer ekleyip yeniden deploy edin:
+
+```text
+VITE_SUPABASE_URL=https://PROJECT_REF.supabase.co
+VITE_SUPABASE_ANON_KEY=PUBLISHABLE_KEY
+```
+
+Yalnız publishable (herkese açık) key kullanılır; secret key buraya yazılmaz. Bu iki değer yokken lig kapalıdır ve oyunlar misafir modunda çalışır. Ligi kapatmak için değerleri silip yeniden deploy etmek yeterlidir.
