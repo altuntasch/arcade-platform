@@ -2,6 +2,10 @@
 
 Önerilen akış: `GitHub main → testler → Render otomatik deploy`.
 
+## Vercel
+
+Repoyu Vercel'de içe aktarıp Deploy'a basın; ayarlar kökteki `vercel.json` dosyasından gelir. Misafir modu için ortam değişkeni gerekmez. `main` dalına yüklenen her değişiklik yeniden yayınlanır.
+
 ## Render
 
 Render'da repoyu Blueprint olarak açın; kökteki `render.yaml` build, yayın klasörü, güvenlik başlıkları ve eski oyun adreslerinin yönlendirmelerini hazırlar.
