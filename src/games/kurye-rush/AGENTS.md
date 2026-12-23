@@ -34,7 +34,7 @@ The current repository contains the first dependency-free Canvas vertical slice.
 - A meaningful build must emerge within one 3-minute run.
 - No perk or build should become an obviously mandatory leaderboard choice.
 - Failure should invite an immediate retry, not feel punitive.
-- Prefer bold, readable UI and playful navy/orange styling. Do not use third-party brand assets.
+- Prefer bold, readable UI and playful orchid-pink and yellow styling. Do not use third-party brand assets.
 
 ## Current Architecture
 

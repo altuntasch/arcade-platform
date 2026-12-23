@@ -3,8 +3,8 @@ export const WORLD = { width: 960, height: 600 };
 
 export const ENEMY_TYPES = {
   drone: { hp: 1, speed: 78, radius: 16, damage: 9, score: 80, color: '#ff5aa5' },
-  comet: { hp: 2, speed: 62, radius: 20, damage: 13, score: 120, color: '#ff871f' },
-  hunter: { hp: 3, speed: 48, radius: 24, damage: 18, score: 180, color: '#71acff' },
+  comet: { hp: 2, speed: 62, radius: 20, damage: 13, score: 120, color: '#ffcb1f' },
+  hunter: { hp: 3, speed: 48, radius: 24, damage: 18, score: 180, color: '#b475fb' },
   overlord: { hp: 12, speed: 38, radius: 36, damage: 26, score: 900, color: '#33e6c4' },
 };
 

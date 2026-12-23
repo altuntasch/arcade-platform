@@ -8,29 +8,29 @@ main { grid-template-columns: minmax(0, 860px) 310px; justify-content: center; a
 
 .joystick {
   position: absolute; z-index: 8; left: 24px; bottom: 22px;
-  width: 116px; height: 116px; border: 2px solid #fff7; border-radius: 50%;
-  background: #14203199; box-shadow: 0 8px 30px #0a162788, inset 0 0 0 12px #ffffff0d;
+  width: 116px; height: 116px; border: 2px solid #ffffff77; border-radius: 50%;
+  background: #31142c99; box-shadow: 0 8px 30px #270a2288, inset 0 0 0 12px #ffffff0d;
   touch-action: none; user-select: none;
 }
-.joystick::after { content: ""; position: absolute; inset: 44%; border-radius: 50%; background: #ff871f55; }
+.joystick::after { content: ""; position: absolute; inset: 44%; border-radius: 50%; background: #ffcb1f55; }
 .joystick-knob {
   position: absolute; z-index: 1; left: 32px; top: 32px; width: 48px; height: 48px;
-  border-radius: 50%; background: linear-gradient(145deg, #ffb97d, #ff871f);
-  border: 3px solid #fff9; box-shadow: 0 5px 14px #07111f99; will-change: transform;
+  border-radius: 50%; background: linear-gradient(145deg, #ffe17d, #ffcb1f);
+  border: 3px solid #ffffff99; box-shadow: 0 5px 14px #1f071b99; will-change: transform;
 }
 
 .orientation-screen {
   position: fixed; z-index: 100; inset: 0; align-items: center; justify-content: center;
   flex-direction: column; padding: 28px; text-align: center;
-  background: radial-gradient(circle at 50% 34%, #436ba3, #122033 68%); color: white;
+  background: radial-gradient(circle at 50% 34%, #a34393, #33122d 68%); color: white;
 }
 .orientation-screen .phone-turn {
   display: grid; place-items: center; width: 76px; height: 112px; margin-bottom: 28px;
-  border: 5px solid #ff871f; border-radius: 16px; color: #ff871f; font-size: 42px;
+  border: 5px solid #ffcb1f; border-radius: 16px; color: #ffcb1f; font-size: 42px;
   animation: turn-phone 1.8s ease-in-out infinite;
 }
 .orientation-screen b { font-size: 25px; }
-.orientation-screen p { max-width: 320px; color: #cdd7e4; line-height: 1.5; }
+.orientation-screen p { max-width: 320px; color: #e4cde0; line-height: 1.5; }
 @keyframes turn-phone { 50% { transform: rotate(90deg); } }
 
 @media (max-width: 1050px) {

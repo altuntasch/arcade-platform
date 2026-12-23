@@ -123,14 +123,14 @@ export class NebulaEscape {
   }
   draw() {
     const c = this.ctx, p = this.player; c.clearRect(0, 0, WORLD.width, WORLD.height);
-    const bg = c.createRadialGradient(470, 300, 20, 470, 300, 720); bg.addColorStop(0, '#1b4176'); bg.addColorStop(.48, '#10294b'); bg.addColorStop(1, '#050f1d'); c.fillStyle = bg; c.fillRect(0, 0, WORLD.width, WORLD.height);
-    c.save(); c.fillStyle = '#fff'; for(let i=0;i<70;i++){const x=(i*137)%960,y=(i*83)%600,r=(i%5===0?1.8:.8);c.globalAlpha=.18+(i%7)/12;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();} c.restore();
-    c.save(); c.globalAlpha = .12; c.strokeStyle = '#a7ccff'; c.lineWidth = 2;
+    const bg = c.createRadialGradient(470, 300, 20, 470, 300, 720); bg.addColorStop(0, '#761b67'); bg.addColorStop(.48, '#4b1041'); bg.addColorStop(1, '#1d0519'); c.fillStyle = bg; c.fillRect(0, 0, WORLD.width, WORLD.height);
+    c.save(); c.fillStyle = '#ffffff'; for(let i=0;i<70;i++){const x=(i*137)%960,y=(i*83)%600,r=(i%5===0?1.8:.8);c.globalAlpha=.18+(i%7)/12;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();} c.restore();
+    c.save(); c.globalAlpha = .12; c.strokeStyle = '#ffa7f0'; c.lineWidth = 2;
     for (let y = 90; y < 600; y += 62) { c.beginPath(); c.moveTo(0, y); c.lineTo(960, y); c.stroke(); }
     for (let x = -200; x < 1160; x += 90) { c.beginPath(); c.moveTo(480, 55); c.lineTo(x, 600); c.stroke(); } c.restore();
     this.spotlight(170, 80, '#ff4f9a'); this.spotlight(790, 90, '#4ee5c4');
-    c.fillStyle = '#ffffff09'; c.beginPath(); c.ellipse(480, 326, 220, 110, 0, 0, TAU); c.fill(); c.strokeStyle = '#8cbcff38'; c.lineWidth = 3; c.stroke();
-    for (const flash of this.flashes) { c.save(); c.globalAlpha = Math.max(0, flash.life); c.strokeStyle = '#ffd4ae'; c.lineWidth = 14; c.beginPath(); c.arc(flash.x, flash.y, flash.r, 0, TAU); c.stroke(); c.restore(); }
+    c.fillStyle = '#ffffff09'; c.beginPath(); c.ellipse(480, 326, 220, 110, 0, 0, TAU); c.fill(); c.strokeStyle = '#c28ffc38'; c.lineWidth = 3; c.stroke();
+    for (const flash of this.flashes) { c.save(); c.globalAlpha = Math.max(0, flash.life); c.strokeStyle = '#ffecae'; c.lineWidth = 14; c.beginPath(); c.arc(flash.x, flash.y, flash.r, 0, TAU); c.stroke(); c.restore(); }
     for (const shot of this.shots) this.drawShot(shot);
     for (const enemy of this.enemies) this.drawEnemy(enemy);
     for (const particle of this.particles) { c.save(); c.globalAlpha = Math.min(1, particle.life * 2); c.fillStyle = particle.color; c.beginPath(); c.arc(particle.x, particle.y, particle.size, 0, TAU); c.fill(); c.restore(); }
@@ -139,19 +139,19 @@ export class NebulaEscape {
   }
   spotlight(x, y, color) { const c = this.ctx, g = c.createRadialGradient(x, y, 20, x, y, 340); g.addColorStop(0, `${color}55`); g.addColorStop(1, `${color}00`); c.fillStyle = g; c.fillRect(0, 0, 960, 600); }
   drawPlayer(p) {
-    const c = this.ctx; c.save(); c.translate(p.x, p.y); c.rotate(Math.sin(this.elapsed * 5) * .035); c.shadowColor = this.elapsed < this.primeUntil ? '#ff871f' : '#ff64b1'; c.shadowBlur = 28; c.fillStyle = p.hit ? '#ff4068' : '#ff871f';
+    const c = this.ctx; c.save(); c.translate(p.x, p.y); c.rotate(Math.sin(this.elapsed * 5) * .035); c.shadowColor = this.elapsed < this.primeUntil ? '#ffcb1f' : '#ff64b1'; c.shadowBlur = 28; c.fillStyle = p.hit ? '#ff4068' : '#ffcb1f';
     c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 13 : 24; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill();
-    c.shadowBlur = 0; c.fillStyle = '#132742'; c.beginPath(); c.arc(-7, -2, 2.6, 0, TAU); c.arc(7, -2, 2.6, 0, TAU); c.fill(); c.strokeStyle = '#132742'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 2, 8, .2, Math.PI - .2); c.stroke();
+    c.shadowBlur = 0; c.fillStyle = '#42133a'; c.beginPath(); c.arc(-7, -2, 2.6, 0, TAU); c.arc(7, -2, 2.6, 0, TAU); c.fill(); c.strokeStyle = '#42133a'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 2, 8, .2, Math.PI - .2); c.stroke();
     c.rotate(-.55); c.fillStyle = '#e9faff'; c.beginPath(); c.moveTo(15,-8);c.lineTo(46,0);c.lineTo(15,8);c.closePath();c.fill(); c.fillStyle = '#4ee5c4'; c.beginPath(); c.arc(43, 0, 7, 0, TAU); c.fill(); c.restore();
   }
-  drawShot(shot) { const c = this.ctx; c.save(); c.translate(shot.x, shot.y); c.rotate(shot.angle); c.shadowColor = '#fff'; c.shadowBlur = 14; c.fillStyle = '#ffd5b0'; c.beginPath(); c.moveTo(12, 0); c.lineTo(-8, -6); c.lineTo(-3, 0); c.lineTo(-8, 6); c.closePath(); c.fill(); c.restore(); }
+  drawShot(shot) { const c = this.ctx; c.save(); c.translate(shot.x, shot.y); c.rotate(shot.angle); c.shadowColor = '#ffffff'; c.shadowBlur = 14; c.fillStyle = '#ffedb0'; c.beginPath(); c.moveTo(12, 0); c.lineTo(-8, -6); c.lineTo(-3, 0); c.lineTo(-8, 6); c.closePath(); c.fill(); c.restore(); }
   drawEnemy(enemy) {
-    const c = this.ctx; c.save(); c.translate(enemy.x, enemy.y + Math.sin(enemy.wobble) * 3); c.shadowColor = enemy.color; c.shadowBlur = enemy.flash ? 30 : 12; c.fillStyle = enemy.flash ? '#fff' : enemy.color; c.strokeStyle = '#fff'; c.lineWidth = 3;
-    if (enemy.type === 'drone') { c.beginPath(); c.moveTo(0,-18);c.lineTo(18,10);c.lineTo(0,16);c.lineTo(-18,10);c.closePath();c.fill();c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(0,2,4,0,TAU);c.fill(); }
-    else if (enemy.type === 'comet') { c.beginPath(); c.arc(5, 0, 18, 0, TAU); c.fill(); c.stroke(); c.fillStyle='#ffcfa5';c.beginPath();c.moveTo(-12,-11);c.lineTo(-34,-18);c.lineTo(-18,-3);c.lineTo(-38,8);c.lineTo(-13,10);c.closePath();c.fill(); }
-    else if (enemy.type === 'hunter') { c.beginPath(); for(let i=0;i<6;i++){const a=-Math.PI/2+i*TAU/6;c.lineTo(Math.cos(a)*24,Math.sin(a)*24)} c.closePath();c.fill();c.stroke();c.fillStyle='#122846';c.beginPath();c.arc(0,0,9,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(0,0,3,0,TAU);c.fill(); }
-    else { c.beginPath(); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, r = i % 2 ? 28 : 39; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#132a4a'; c.font = '900 13px sans-serif'; c.textAlign = 'center'; c.fillText('OMEGA', 0, 5); }
-    if (enemy.hp < enemy.maxHp) { c.fillStyle = '#102036'; c.fillRect(-enemy.r, -enemy.r - 12, enemy.r * 2, 4); c.fillStyle = '#66f1cd'; c.fillRect(-enemy.r, -enemy.r - 12, enemy.r * 2 * enemy.hp / enemy.maxHp, 4); }
+    const c = this.ctx; c.save(); c.translate(enemy.x, enemy.y + Math.sin(enemy.wobble) * 3); c.shadowColor = enemy.color; c.shadowBlur = enemy.flash ? 30 : 12; c.fillStyle = enemy.flash ? '#ffffff' : enemy.color; c.strokeStyle = '#ffffff'; c.lineWidth = 3;
+    if (enemy.type === 'drone') { c.beginPath(); c.moveTo(0,-18);c.lineTo(18,10);c.lineTo(0,16);c.lineTo(-18,10);c.closePath();c.fill();c.stroke();c.fillStyle='#ffffff';c.beginPath();c.arc(0,2,4,0,TAU);c.fill(); }
+    else if (enemy.type === 'comet') { c.beginPath(); c.arc(5, 0, 18, 0, TAU); c.fill(); c.stroke(); c.fillStyle='#ffeaa5';c.beginPath();c.moveTo(-12,-11);c.lineTo(-34,-18);c.lineTo(-18,-3);c.lineTo(-38,8);c.lineTo(-13,10);c.closePath();c.fill(); }
+    else if (enemy.type === 'hunter') { c.beginPath(); for(let i=0;i<6;i++){const a=-Math.PI/2+i*TAU/6;c.lineTo(Math.cos(a)*24,Math.sin(a)*24)} c.closePath();c.fill();c.stroke();c.fillStyle='#46123d';c.beginPath();c.arc(0,0,9,0,TAU);c.fill();c.fillStyle='#ffffff';c.beginPath();c.arc(0,0,3,0,TAU);c.fill(); }
+    else { c.beginPath(); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, r = i % 2 ? 28 : 39; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#4a1341'; c.font = '900 13px sans-serif'; c.textAlign = 'center'; c.fillText('OMEGA', 0, 5); }
+    if (enemy.hp < enemy.maxHp) { c.fillStyle = '#361030'; c.fillRect(-enemy.r, -enemy.r - 12, enemy.r * 2, 4); c.fillStyle = '#66f1cd'; c.fillRect(-enemy.r, -enemy.r - 12, enemy.r * 2 * enemy.hp / enemy.maxHp, 4); }
     c.restore();
   }
 }
