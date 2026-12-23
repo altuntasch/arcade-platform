@@ -181,7 +181,7 @@ function AuthModal({ onClose, onSuccess }) {
         <div className="auth-mark">
           <Gamepad2 />
         </div>
-        <span className="kicker">GETİR ARCADE HESABI</span>
+        <span className="kicker">ARCADE HESABI</span>
         <h2>
           {mode === "login" ? "Tekrar hoş geldin" : "Oyuncu hesabını oluştur"}
         </h2>
@@ -648,6 +648,7 @@ function App() {
                 ["season", "Arcade XP"],
                 ["kurye-rush", "Rush"],
                 ["depo-blok", "Depo"],
+                ["neon-slots", "Neon"],
                 ["nebula-escape", "Nebula"],
               ].map(([id, label]) => (
                 <button

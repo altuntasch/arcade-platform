@@ -1,0 +1,17 @@
+project_id = "arcade-platform"
+
+[auth]
+# Accounts are created only by register-with-nickname, which applies the sign-up limits.
+enable_signup = false
+
+# These functions check the caller in code. Publishable keys are not JWTs, so the gateway check stays off.
+[functions.register-with-nickname]
+verify_jwt = false
+[functions.login-with-nickname]
+verify_jwt = false
+[functions.submit-run]
+verify_jwt = false
+[functions.change-password]
+verify_jwt = false
+[functions.admin-reset-password]
+verify_jwt = false

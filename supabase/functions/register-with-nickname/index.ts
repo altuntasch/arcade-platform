@@ -1,4 +1,4 @@
-import { admin, anon, cors, internalEmail, json, normalizeNickname, validNickname } from '../_shared/arcade.ts';
+import { admin, anon, cors, internalEmail, ipHash, json, normalizeNickname, validNickname } from '../_shared/arcade.ts';
 
 Deno.serve(async req=>{
   if(req.method==='OPTIONS')return new Response('ok',{headers:cors});
@@ -15,6 +15,13 @@ Deno.serve(async req=>{
       return json({error:'Kayıt sistemi şu anda kullanılamıyor',requestId},503);
     }
     if(existing.data)return json({error:'Bu nickname kullanılıyor'},409);
+
+    const slot=await db.rpc('claim_signup_slot',{p_ip_hash:await ipHash(req)});
+    if(slot.error){
+      console.error('register limit check failed',{requestId,code:slot.error.code});
+      return json({error:'Kayıt sistemi şu anda kullanılamıyor',requestId},503);
+    }
+    if(!slot.data)return json({error:'Çok fazla yeni hesap açıldı. Biraz sonra tekrar dene.'},429);
 
     // The database trigger creates the profile in the same transaction as the Auth user.
     const created=await db.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{nickname}});

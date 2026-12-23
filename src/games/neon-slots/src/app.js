@@ -72,7 +72,7 @@ async function pull() {
 function finish() {
   ended = true;
   if (run.totalSpins) {
-    arcadeStore?.recordRun({ clientRunId: `neon-${startedAt}-${run.totalScore}`, gameId: 'neon-slots', score: run.totalScore, durationSeconds: (Date.now() - startedAt) / 1000, completedAt: new Date().toISOString(), metrics: { rounds: run.round, spins: run.totalSpins, bestSpin: run.bestSpin } });
+    arcadeStore?.recordRun({ clientRunId: `neon-${startedAt}-${run.totalScore}`, gameId: 'neon-slots', score: run.totalScore, durationSeconds: Math.min(3600, Math.max(1, (Date.now() - startedAt) / 1000)), completedAt: new Date().toISOString(), metrics: { rounds: run.round, spins: run.totalSpins, bestSpin: run.bestSpin } });
   }
   const best = arcadeStore?.getSnapshot().gameStats['neon-slots'].bestScore || 0;
   $('final-score').textContent = `${format(run.totalScore)} PUAN`;

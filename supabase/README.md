@@ -14,16 +14,13 @@ Migration'lar temel tabloları/RLS politikalarını, atomik `submit_arcade_run` 
 
 ## 2. Edge Function secret'ları
 
-Rastgele ve uzun bir `RATE_LIMIT_SALT` üretin. Aşağıdaki değerleri yalnız Supabase secret olarak kaydedin:
+Rastgele ve uzun bir `RATE_LIMIT_SALT` üretip yalnız Supabase secret olarak kaydedin. `SUPABASE_` ile başlayan değerleri Supabase kendisi sağlar, elle eklenmez:
 
 ```sh
-supabase secrets set SUPABASE_URL=https://PROJECT_REF.supabase.co
-supabase secrets set SUPABASE_ANON_KEY=PUBLIC_ANON_KEY
-supabase secrets set SUPABASE_SERVICE_ROLE_KEY=SECRET_SERVICE_ROLE_KEY
 supabase secrets set RATE_LIMIT_SALT=RANDOM_LONG_VALUE
 ```
 
-`SUPABASE_SERVICE_ROLE_KEY` hiçbir zaman `.env.local`, Render veya `VITE_` değişkeninde bulunmamalıdır.
+Secret (service-role) key hiçbir zaman `.env.local`, Render veya `VITE_` değişkeninde bulunmamalıdır.
 
 ## 3. Function deploy
 
@@ -35,7 +32,13 @@ supabase functions deploy admin-reset-password
 supabase functions deploy change-password
 ```
 
-## 4. İlk admin
+## 4. Doğrudan kaydı kapatma
+
+Panelde Authentication ayarlarından yeni kullanıcı kaydını (`Allow new users to sign up`) kapatın. Hesapları yalnız `register-with-nickname` açar; bu ayar açık kalırsa kayıt sınırı atlanabilir. E-posta sağlayıcısı açık kalmalıdır.
+
+Sınırlar: adres başına saatte 5, toplam günde 200 yeni hesap; oyuncu başına günde 200 yeni tur.
+
+## 5. İlk admin
 
 Önce normal arayüzden bir hesap oluşturun, sonra SQL Editor'da yalnız o hesabı admin yapın:
 
@@ -45,7 +48,7 @@ update public.profiles set is_admin=true where nickname='yonetici_nickname';
 
 Admin şifre sıfırlama function'ı hedef kullanıcıya en az 8 karakterli geçici şifre verir. Kullanıcı sonraki girişinde şifre değiştirme ekranını kapatmadan devam edemez.
 
-## 5. Güvenlik kontrolü
+## 6. Güvenlik kontrolü
 
 - Anon kullanıcı leaderboard view'larını okuyabilmeli, `profiles`, `runs`, `xp_ledger` ve `task_progress` tablolarını okuyamamalıdır.
 - Giriş yapan kullanıcı yalnız kendi satırlarını okuyabilmelidir.

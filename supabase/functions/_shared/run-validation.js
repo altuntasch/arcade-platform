@@ -2,7 +2,16 @@ const limits={
   'kurye-rush':{score:25000,duration:180,metrics:{deliveries:80,perks:12}},
   'depo-blok':{score:50000,duration:180,metrics:{rowsCleared:80,productsCollected:1000,bestCombo:80}},
   'nebula-escape':{score:100000,duration:90,metrics:{threats:500,bestCombo:500,jumps:20}},
+  'neon-slots':{score:1000000,duration:3600,metrics:{rounds:40,spins:200,bestSpin:50000}},
 };
+// Mirrors src/games/neon-slots/src/core.js: 50 credits plus 15 per round, 5 per spin, goals growing by 35%.
+function neonPossible(score,{rounds,spins,bestSpin}){
+  if(!(rounds>=1&&spins>=1))return false;
+  const credits=50+15*(rounds-1),topSpin=(70+75+12*Math.floor(credits/10))*(1+.25*Math.floor(credits/12));
+  let goal=120,cleared=0;
+  for(let round=1;round<rounds;round+=1){cleared+=goal;goal=Math.floor(goal*1.35)}
+  return spins<=credits/5&&bestSpin<=topSpin&&score>=cleared&&score>=bestSpin&&score>=spins*30&&score<=spins*bestSpin;
+}
 const integer=(value,min,max)=>Number.isInteger(value)&&value>=min&&value<=max;
 
 export function validateRun(input,now=Date.now()){
@@ -22,6 +31,8 @@ export function validateRun(input,now=Date.now()){
   }else if(gameId==='depo-blok'){
     if(!['time','overflow'].includes(metrics.reason)||metrics.reason==='time'&&durationSeconds<178)return{ok:false,error:'Tur süresi sonuçla uyuşmuyor'};
     if(metrics.productsCollected<metrics.rowsCleared*10)return{ok:false,error:'Raf ve ürün sayısı uyuşmuyor'};
+  }else if(gameId==='neon-slots'){
+    if(!neonPossible(score,metrics))return{ok:false,error:'Skor spinlerle uyuşmuyor'};
   }else{
     if(!['time','energy'].includes(metrics.reason)||metrics.reason==='time'&&durationSeconds<88)return{ok:false,error:'Tur süresi sonuçla uyuşmuyor'};
     if(score<metrics.threats*60||metrics.bestCombo>metrics.threats)return{ok:false,error:'Skor tehditlerle uyuşmuyor'};
